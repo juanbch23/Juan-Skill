@@ -1,0 +1,50 @@
+{
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70",
+    "BASH_MAX_OUTPUT_LENGTH": "20000",
+    "MAX_MCP_OUTPUT_TOKENS": "8000",
+    "CLAUDE_CODE_EFFORT_LEVEL": "medium"
+  },
+  "permissions": {
+    "deny": [
+      "Read(./secrets/**)",
+      "Read(./node_modules/**)",
+      "Read(./dist/**)",
+      "Read(./build/**)",
+      "Read(./coverage/**)",
+      "Read(./.next/**)",
+      "Read(./tmp/**)",
+      "Read(./logs/**)",
+      "Read(./*.log)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/<YourName>/.claude/hooks/pre-tool-use/block-dangerous-commands.js\""
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/<YourName>/.claude/hooks/pre-tool-use/protect-secrets.js\""
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:/Users/<YourName>/.claude/statusline.ps1\""
+  },
+  "theme": "dark",
+  "model": "sonnet[1m]"
+}
+
